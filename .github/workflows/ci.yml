@@ -1,0 +1,17 @@
+# CI = make check only. Hosted runners cannot reach a local llama.cpp or a
+# Docker vector store, so the deterministic suite must not depend on them
+# (fakes cover the boundaries until M2/M6 wire real backends).
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: make check
