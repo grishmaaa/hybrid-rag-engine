@@ -1,6 +1,17 @@
 # Research Plan — Hybrid RAG Engine (Project 1 of 3)
 
-Status: IN PROGRESS
+Status: COMPLETE (2026-12-20). Findings live in the numbered notes; each ends
+with a source log. Next phase: design artifacts A1-A7 in docs/design/.
+
+| Question | Findings file | State |
+|----------|---------------|-------|
+| R1 hybrid retrieval | 01-hybrid-retrieval.md | closed (3 open questions -> golden-set phase) |
+| R2 reranking | 02-reranking.md | closed (latency/accuracy deltas -> spike + eval) |
+| R3 vector store | 03-vector-store.md | closed with leaning (Qdrant vs pgvector -> spike + ADR) |
+| R4 embeddings | 04-embeddings-chunking.md | closed (bge-m3 GGUF spike pending) |
+| R5 chunking | 04-embeddings-chunking.md | closed (paragraph-group default candidate) |
+| R6 evaluation | 06-evaluation-production.md | closed (metric plan set) |
+| R7 production | 06-evaluation-production.md | closed (error taxonomy + log schema) |
 Rule enforced: no architecture choice before evidence. Every decision in the ADRs
 must cite a source from this research or an experiment we run ourselves.
 
@@ -71,4 +82,6 @@ must cite a source from this research or an experiment we run ourselves.
   resolution rule (prefer: official docs > replicated experiments > vendor posts).
 
 ## Source log
-(append per finding: date | url | claim | used-for)
+
+Per-finding source logs live at the bottom of each numbered notes file
+(01, 02, 03, 04, 06). No separate master log — one source of truth per topic.
