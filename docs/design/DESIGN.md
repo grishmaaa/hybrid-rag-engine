@@ -28,8 +28,26 @@ pass itself and logs it here; the owner reviews at milestone boundaries.
 
 ## Decision log
 
-(empty — entries added when ADRs are written)
+| Date       | Decision | Artifact | Status |
+|------------|----------|----------|--------|
+| 2026-12-20 | Pipeline (not agent loop); agent design recorded as stage contracts | A5 | settled |
+| 2026-12-20 | RRF fusion default; linear score combo rejected | A4 Part C | settled (research 01) |
+| 2026-12-20 | Paragraph-aware chunking default; fixed-char rejected | A4 Part C | settled (research 05) |
+| 2026-12-20 | Provider-agnostic ChatClient/Embedder boundary; frozen log + eval schemas | A4 Part B | settled |
+| 2026-12-20 | Vector store = Qdrant (provisional), pgvector fallback | A4 / ADR-001 | OPEN -> M2 spike |
+| 2026-12-20 | Embedding = bge-m3-GGUF (provisional), small-dense+BM25 fallback | A4 / ADR-001 | OPEN -> M2 spike |
+| 2026-12-20 | Reranker = bge-reranker-v2-m3, default on/off by eval | A4 / A6 | OPEN -> M6 `rerank_delta` |
+| 2026-12-20 | Contextual prefixes optional, default OFF until measured | A4 | OPEN -> M6 A/B |
 
 ## Disagreement log
 
-(empty)
+(empty — the two-agent challenge pass is performed by the assistant this cycle
+per the standing-assumptions table above; disagreements with the owner are
+recorded here when they arise.)
+
+## Conversation log
+
+| Stage | Questions covered | Agents used | Decision reached | Disagreement & resolution | Provisional assumptions (owner) | Artifact |
+|-------|-------------------|-------------|------------------|---------------------------|----------------------------------|----------|
+| Research R1-R7 | hybrid/fusion, rerank, store, embeddings, chunking, eval, prod | assistant (local browser) | evidence base for ADRs | none | store, embed backend (Grishma) | docs/research/* |
+| Design A1-A7 | scope, requirements, threats, architecture, eval, plan | assistant | plan committed | none | store, embed, rerank default, contextual prefixes (Grishma) | A1-A7 |
