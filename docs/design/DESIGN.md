@@ -34,8 +34,8 @@ pass itself and logs it here; the owner reviews at milestone boundaries.
 | 2026-12-20 | RRF fusion default; linear score combo rejected | A4 Part C | settled (research 01) |
 | 2026-12-20 | Paragraph-aware chunking default; fixed-char rejected | A4 Part C | settled (research 05) |
 | 2026-12-20 | Provider-agnostic ChatClient/Embedder boundary; frozen log + eval schemas | A4 Part B | settled |
-| 2026-12-20 | Vector store = Qdrant (provisional), pgvector fallback | A4 / ADR-001 | OPEN -> M2 spike |
-| 2026-12-20 | Embedding = bge-m3-GGUF (provisional), small-dense+BM25 fallback | A4 / ADR-001 | OPEN -> M2 spike |
+| 2026-12-20 | Vector store = Qdrant (local + server modes); pgvector documented fallback | ADR-001 | ACCEPTED (spike: contract test green; pgvector not live-testable here — no Postgres, Docker unpermissioned) |
+| 2026-12-20 | Embedding = bge-m3 Q8_0 GGUF via llama-server (CPU); small-dense+BM25 fallback | ADR-002 | ACCEPTED (spike: dim 1024, cos 0.86/0.30, ~54ms/chunk CPU; needs -b/-ub 2048) |
 | 2026-12-20 | Reranker = bge-reranker-v2-m3, default on/off by eval | A4 / A6 | OPEN -> M6 `rerank_delta` |
 | 2026-12-20 | Contextual prefixes optional, default OFF until measured | A4 | OPEN -> M6 A/B |
 
